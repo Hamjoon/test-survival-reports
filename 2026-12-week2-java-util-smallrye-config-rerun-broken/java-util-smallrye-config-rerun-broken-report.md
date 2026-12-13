@@ -122,7 +122,7 @@ The two 50% policies were triggered only by Ouédraogo on smallrye-config, at #1
 ## Limitations
 
 1. On java-util the lines executed by each test were not recorded at some commits, and no coverage could be computed there: at 6 commits for TestPilot under one-time generation, and at 40 commits for TestPilot, 15 for KTester and 6 for Ouédraogo under regeneration at two releases. Under regeneration at two releases, one test JVM ended with a StackOverflowError at these commits; its tests were run again for their verdict, but the lines they execute were not recorded. Which test causes the error was not determined. Changed-line coverage is summed over the commits at which all four groups were measured (12,718 of 12,884 lines in Table 1, 11,094 in Table 4), and the whole-project value is taken at #289 instead of the last evaluated commit #293. Survival is not affected.
-2. At the regeneration commits TestPilot received one model answer per method instead of two, to shorten the run, so the regenerated TestPilot sets are smaller (smallrye-config: 792 → 412 → 396) and their coverage can be lower than with the setting of *t*.
+2. At the regeneration commits TestPilot received one model answer per method instead of two, to shorten the run, so the regenerated TestPilot sets are smaller and their coverage can be lower than with the setting of *t*. On smallrye-config TestPilot has 792 tests at *t*, 412 after the first regeneration and 396 after the second.
 
 ## Repository
 
