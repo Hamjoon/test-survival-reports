@@ -1,4 +1,4 @@
-# Do the json-io results hold on other Java projects? java-util and smallrye-config, all classes, 300 commits each, four regeneration policies
+# Do LLM-generated tests survive at a higher rate than developer tests but cover less of the changed code? java-util and smallrye-config, all classes, 300 commits each, four regeneration policies
 
 ## Key findings
 
@@ -7,7 +7,7 @@
 
 ## Question
 
-On json-io the survival rate of the developer tests at the last commit (71.3%) was above that of Ouédraogo (65.3%), 0.2 points above KTester (71.2%) and below TestPilot (83.8%); the developer tests covered more of the changed code, and a single test of an LLM group executed far fewer changed lines than a developer test. Do these results hold on java-util and smallrye-config, measured the same way?
+A test set generated at a starting commit *t* breaks as the code moves on. On java-util and smallrye-config, with tests generated for every class: (1) how do developer tests and LLM-generated tests compare in survival rate and in coverage of the changed lines, and what does regeneration change; (2) how much of the changed code does a single test execute?
 
 ## Setup
 
@@ -25,8 +25,8 @@ On json-io the survival rate of the developer tests at the last commit (71.3%) w
 | Regeneration releases | 3.0.2, #125 (90f7195e); 3.3.2, first buildable commit #213 (de0b2f91) | 3.9.0, #80 (730e4d33); 3.12.0, #212 (c3a40e41) |
 
 - **Groups** (test methods that passed one run at *t*; the same model, gpt-oss-120b, for the three generators; all sets were generated for this run): Dev, all developer tests of the project as they are at *t*; Ouédraogo (Ouédraogo et al., EMSE 2026, five prompt templates, one generation round); KTester (Li et al., ICSE 2026, the released tool with three repair rounds); TestPilot (Schäfer et al., TSE 2024, implemented for Java inside the experiment tool).
-- **Group size.** The generated groups are larger than Dev: on java-util Dev has 1,185 tests, Ouédraogo 3,517, KTester 7,907 and TestPilot 3,014; on smallrye-config Dev has 458, Ouédraogo 1,094, KTester 2,507 and TestPilot 792. The KTester groups are larger than in the earlier runs because more of its test files compile: on java-util 984 of the 1,118 KTester test files compile (88.0%), against 343 of 1,118 (30.7%) in the earlier java-util run with the same model and settings. In that run the repair stage of KTester stopped with an error after 8 of the 1,118 test classes, so the other files were not repaired; the fault was corrected before the json-io runs.
-- **Measurements**, as in the json-io run. Survival: every test is judged at every evaluated commit (passes, fails when run, does not compile), and the survival rate at a commit is the number of tests passing there divided by the number of tests at *t*. Changed-line coverage: the executable lines changed at a commit that are executed by the tests that run at that commit, passing or failing. Per-test changed-line coverage: for one test at one commit, the share of that commit's changed lines that this test executes. Whole-project line coverage at *t* and near the end of the range.
+- **Group size.** The generated groups are larger than Dev: on java-util Dev has 1,185 tests, Ouédraogo 3,517, KTester 7,907 and TestPilot 3,014; on smallrye-config Dev has 458, Ouédraogo 1,094, KTester 2,507 and TestPilot 792. The KTester groups are larger than in the earlier runs because more of its test files compile: on java-util 984 of the 1,118 KTester test files compile (88.0%), against 343 of 1,118 (30.7%) in the earlier java-util run with the same model and settings. In that run the repair stage of KTester stopped with an error after 8 of the 1,118 test classes, so the other files were not repaired; the fault was corrected before this run.
+- **Measurements** (the same as in the json-io run compared in Table 2). Survival: every test is judged at every evaluated commit (passes, fails when run, does not compile), and the survival rate at a commit is the number of tests passing there divided by the number of tests at *t*. Changed-line coverage: the executable lines changed at a commit that are executed by the tests that run at that commit, passing or failing. Per-test changed-line coverage: for one test at one commit, the share of that commit's changed lines that this test executes. Whole-project line coverage at *t* and near the end of the range.
 - **Regeneration policies.**
 
 | Policy | When | What |
